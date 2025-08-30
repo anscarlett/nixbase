@@ -1,0 +1,9 @@
+# SOPS configuration - create after generating age key
+keys:
+  - &admin_key age1abc123your-age-public-key-here  # Replace with your actual public key
+
+creation_rules:
+  - path_regex: \.yaml$
+    key_groups:
+      - age:
+          - *admin_key
